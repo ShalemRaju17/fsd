@@ -15,7 +15,7 @@ const writeData=(data) => {
     fs.writeFileSync('./data/faculty.json', JSON.stringify(data, null, 2));
 }
 
-// 1. POST - Create a new faculty URL: http://localhost:5000/faculty
+// 1. POST - Create a new faculty URL: http://0.0.0.0:${PORT}/faculty
 app.post("/api/v1/faculty", (req, res) => {
     const allFaculty = readData();
 
@@ -33,8 +33,8 @@ app.post("/api/v1/faculty", (req, res) => {
 
 // ==================================================
 // 2. GET - Read all faculty
-// URL: http://localhost:5000/faculty
-// URL: http://localhost:5000/faculty?dept=CSE
+// URL: http://0.0.0.0:${PORT}/faculty
+// URL: http://0.0.0.0:${PORT}/faculty?dept=CSE
 // ==================================================
 app.get("/api/v1/faculty", (req, res) => {
     const { dept } = req.query;
@@ -51,7 +51,7 @@ app.get("/api/v1/faculty", (req, res) => {
 
 // ==================================================
 // 3. GET - Read faculty by ID
-// URL: http://localhost:5000/faculty/:id
+// URL: http://0.0.0.0:${PORT}/faculty/:id
 // ==================================================
 app.get("/api/v1/faculty/:id", (req, res) => {
 
@@ -80,7 +80,7 @@ app.get("/api/v1/faculty/:id", (req, res) => {
 
 // ==================================================
 // 4. PUT - Update faculty by ID
-// URL: http://localhost:5000/faculty/:id
+// URL: http://0.0.0.0:${PORT}/faculty/:id
 // ==================================================
 app.put("/api/v1/faculty/:id", (req, res) => {
 
@@ -117,7 +117,7 @@ app.put("/api/v1/faculty/:id", (req, res) => {
 
 // ==================================================
 // 5. DELETE - Delete faculty by ID
-// URL: http://localhost:5000/faculty/:id
+// URL: http://0.0.0.0:${PORT}/faculty/:id
 // ==================================================
 app.delete("/api/v1/faculty/:id", (req, res) => {
 
@@ -153,10 +153,11 @@ app.delete("/api/v1/faculty/:id", (req, res) => {
 // ==================================================
 // Start the server
 // ==================================================
-app.listen(5000, () => {
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, '0.0.0.0', () => {
 
     console.log(
-        "Server is running at http://localhost:5000/"
+        "Server is running at http://0.0.0.0:${PORT}/"
     );
 
 });

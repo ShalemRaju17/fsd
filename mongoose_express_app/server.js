@@ -92,6 +92,6 @@ app.get("/",(req,res)=>{
     res.status(200).json({message:"Movie APi server running"});
 });
 
-app.listen(port,()=>{
+app.listen(port, '0.0.0.0', ()=>{
     console.log(`server is running on http://localhost:${port}`);
 })
